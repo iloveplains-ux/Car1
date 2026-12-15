@@ -1,0 +1,6 @@
+{
+  "name": "Rosso Touge F40",
+  "description": "1440p-4K Ferrari F40 mountain touge simulator built on real human-tested telemetry, manual 5-speed shifting, continuous day-to-night cycle, and wide-angle speed optics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
