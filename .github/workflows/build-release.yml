@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build-macos:
-    name: macOS (Apple Silicon & Intel)
+    name: macOS (.zip & .dmg)
     runs-on: macos-latest
     steps:
       - name: Checkout repository
@@ -28,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build macOS DMG & ZIP
+      - name: Build macOS ZIP & DMG
         run: npm run build:mac
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
@@ -38,11 +38,12 @@ jobs:
         with:
           name: Rosso-Touge-F40-macOS
           path: |
-            release/*.dmg
             release/*.zip
+            release/*.dmg
+            !release/*.blockmap
 
   build-windows:
-    name: Windows (x64 Installer & Portable)
+    name: Windows (.exe Installer & Portable)
     runs-on: windows-latest
     steps:
       - name: Checkout repository
@@ -67,11 +68,11 @@ jobs:
           name: Rosso-Touge-F40-Windows
           path: |
             release/*.exe
+            !release/*.blockmap
 
   publish-release:
     name: Publish GitHub Release
     needs: [build-macos, build-windows]
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Download macOS artifacts
@@ -90,9 +91,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v1.0.{0}', github.run_number) }}
-          name: Rosso Touge F40 Desktop (${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v1.0.{0}', github.run_number) }})
+          name: Rosso Touge F40 (${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v1.0.{0}', github.run_number) }})
+          make_latest: true
           files: |
-            artifacts/mac/*.dmg
             artifacts/mac/*.zip
+            artifacts/mac/*.dmg
             artifacts/win/*.exe
           generate_release_notes: true
