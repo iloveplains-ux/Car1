@@ -1,10 +1,14 @@
 node_modules/
-build/
+build/*
+!build/icon.*
+!build/icon-square.png
 dist/
+release/
 coverage/
 .DS_Store
 *.log
 .env*
 !.env.example
 .cache/
+.aistudio/
 
