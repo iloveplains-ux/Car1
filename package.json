@@ -16,9 +16,10 @@
     "lint": "tsc --noEmit",
     "electron:dev": "ELECTRON_START_URL=http://localhost:3000 electron .",
     "build:icons": "node scripts/generate-icons.mjs",
-    "build:desktop": "npm run build && electron-builder",
-    "build:mac": "npm run build && electron-builder --mac",
-    "build:win": "npm run build && electron-builder --win"
+    "ensure:icons": "node scripts/ensure-icons.mjs",
+    "build:desktop": "npm run ensure:icons && npm run build && electron-builder",
+    "build:mac": "npm run ensure:icons && npm run build && electron-builder --mac",
+    "build:win": "npm run ensure:icons && npm run build && electron-builder --win"
   },
   "build": {
     "appId": "com.rossotouge.f40",
@@ -26,38 +27,28 @@
     "asar": true,
     "directories": {
       "output": "release",
-      "buildResources": "build"
+      "buildResources": "electron/icons"
     },
     "files": [
       "dist/**/*",
       "electron/**/*",
-      "build/icon.png",
-      "build/icon.ico",
-      "build/icon-square.png",
       "package.json",
       "!node_modules/**/*"
     ],
     "mac": {
       "category": "public.app-category.racing-games",
-      "icon": "build/icon.icns",
+      "icon": "electron/icons/icon.icns",
       "darkModeSupport": true,
       "artifactName": "Rosso-Touge-F40-${version}-macOS-${arch}.${ext}",
       "target": [
         {
           "target": "zip",
           "arch": ["arm64", "x64"]
-        },
-        {
-          "target": "dmg",
-          "arch": ["arm64", "x64"]
         }
       ]
     },
-    "dmg": {
-      "title": "Rosso Touge F40"
-    },
     "win": {
-      "icon": "build/icon.ico",
+      "icon": "electron/icons/icon.ico",
       "target": [
         {
           "target": "nsis",
@@ -81,7 +72,7 @@
       "artifactName": "Rosso-Touge-F40-${version}-Windows-Portable.${ext}"
     },
     "linux": {
-      "icon": "build/icon.png",
+      "icon": "electron/icons/icon.png",
       "target": ["AppImage"]
     }
   },
@@ -107,7 +98,7 @@
     "autoprefixer": "^10.4.21",
     "electron": "^45.7.0",
     "electron-builder": "^26.18.0",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.0",
     "png2icons": "^2.0.1",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",

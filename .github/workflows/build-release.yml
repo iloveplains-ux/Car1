@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build-macos:
-    name: macOS (.zip & .dmg)
+    name: macOS (.zip)
     runs-on: macos-latest
     steps:
       - name: Checkout repository
@@ -26,9 +26,9 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
-      - name: Build macOS ZIP & DMG
+      - name: Build macOS ZIP
         run: npm run build:mac
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
@@ -39,7 +39,6 @@ jobs:
           name: Rosso-Touge-F40-macOS
           path: |
             release/*.zip
-            release/*.dmg
             !release/*.blockmap
 
   build-windows:
@@ -55,7 +54,7 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build Windows Setup & Portable EXE
         run: npm run build:win
@@ -95,6 +94,5 @@ jobs:
           make_latest: true
           files: |
             artifacts/mac/*.zip
-            artifacts/mac/*.dmg
             artifacts/win/*.exe
           generate_release_notes: true

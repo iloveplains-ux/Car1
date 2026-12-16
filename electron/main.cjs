@@ -262,12 +262,12 @@ function getWindowIconPath() {
   const candidates =
     process.platform === 'darwin'
       ? [
-          path.join(__dirname, '..', 'build', 'icon.png'),
+          path.join(__dirname, 'icons', 'icon.png'),
           path.join(__dirname, '..', 'dist', 'icon-512.png'),
         ]
       : [
-          path.join(__dirname, '..', 'build', 'icon.ico'),
-          path.join(__dirname, '..', 'build', 'icon-square.png'),
+          path.join(__dirname, 'icons', 'icon.ico'),
+          path.join(__dirname, 'icons', 'icon-square.png'),
           path.join(__dirname, '..', 'dist', 'icon-512.png'),
         ];
 
